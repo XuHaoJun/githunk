@@ -167,7 +167,7 @@ export function parseAnsi(input: string): AnsiText {
     runStart = column
   }
 
-  for (let index = 0; index < input.length; ) {
+  for (let index = 0; index < input.length;) {
     const char = input[index]!
     if (char === "\u001b") {
       const length = escapeLength(input, index)

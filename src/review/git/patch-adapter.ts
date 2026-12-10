@@ -624,7 +624,7 @@ export function parseReviewPatch(patchText: string): readonly ParsedPatchFile[] 
 
   let parsedPatches: ParsedPatch[]
   try {
-    parsedPatches = parsePatchFiles(sanitizedText, "patch", true)
+    parsedPatches = parsePatchFiles(sanitizedText, { cacheKeyPrefix: "patch", throwOnError: true, disableLineMatching: true })
   } catch {
     return []
   }

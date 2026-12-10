@@ -18,7 +18,7 @@ export async function loadHighlightForPatch(patchText: string, fileKey: string, 
 
   let parsed: ReturnType<typeof parsePatchFiles>
   try {
-    parsed = parsePatchFiles(sanitizedText, "patch", true)
+    parsed = parsePatchFiles(sanitizedText, { cacheKeyPrefix: "patch", throwOnError: true, disableLineMatching: true })
   } catch {
     return null
   }

@@ -134,7 +134,7 @@ export function normalizeReviewDiffMetadata(file: ReviewFile): ReviewDiffMetadat
   const patch = patchForFile(file)
   let normalized: ReviewDiffMetadata | undefined
   try {
-    const parsed = parsePatchFiles(patch, `${file.key}:${file.patchDigest}`, true)
+    const parsed = parsePatchFiles(patch, { cacheKeyPrefix: `${file.key}:${file.patchDigest}`, throwOnError: true, disableLineMatching: true })
     const metadata = parsed.flatMap((entry) => entry.files).find((candidate) => normalizePath(candidate.name) === file.path || normalizePath(candidate.prevName) === file.path)
     const first = metadata ?? parsed[0]?.files[0]
     if (first) normalized = normalizeMetadata(file, first)

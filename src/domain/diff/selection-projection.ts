@@ -46,7 +46,7 @@ function utf8BoundaryToUtf16(value: string, byteOffset: number): number | undefi
   if (!Number.isSafeInteger(byteOffset) || byteOffset < 0) return undefined
   if (byteOffset === 0) return 0
   let bytes = 0
-  for (let offset = 0; offset < value.length; ) {
+  for (let offset = 0; offset < value.length;) {
     const codePoint = value.codePointAt(offset)
     if (codePoint === undefined) return undefined
     const character = String.fromCodePoint(codePoint)

@@ -23,7 +23,7 @@ export function parseRawDiffZ(raw: string): readonly RawDiffEntry[] {
   const parts = raw.split("\0")
   const entries: RawDiffEntry[] = []
 
-  for (let i = 0; i < parts.length; ) {
+  for (let i = 0; i < parts.length;) {
     const meta = parts[i]
     if (meta === undefined || meta.length === 0) {
       i++

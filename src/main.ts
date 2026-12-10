@@ -54,14 +54,16 @@ export async function startApp(options: StartAppOptions = {}): Promise<number> {
     onQuit: () => renderer.destroy(),
     background: backgroundOptionsFromEnv()
   })
+  let appShutdown: Promise<void> | undefined
+  const destroyApp = () => (appShutdown ??= app.destroy())
   renderer.once("destroy", () => {
-    void app.destroy()
+    void destroyApp()
   })
 
   try {
     await app.refresh()
   } catch (error) {
-    await app.destroy()
+    await destroyApp()
     renderer.destroy()
     // OpenTUI restores the terminal asynchronously — `destroy()` only starts it — and returning
     // before `closed` settles would leave the alternate screen and mouse tracking on.
@@ -78,5 +80,6 @@ export async function startApp(options: StartAppOptions = {}): Promise<number> {
   } catch (error) {
     process.stderr.write(`githunk: terminal session ended with an error: ${error instanceof Error ? error.message : String(error)}\n`)
   }
+  await destroyApp()
   return 0
 }

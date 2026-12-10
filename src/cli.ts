@@ -100,5 +100,9 @@ if (result.kind === "help" || result.kind === "version") {
   stream.write(outcome.text.endsWith("\n") ? outcome.text : `${outcome.text}\n`)
   process.exitCode = outcome.exitCode
 } else {
-  process.exitCode = await startApp(result.startDirectory === undefined ? {} : { startDirectory: result.startDirectory })
+  const exitCode = await startApp(result.startDirectory === undefined ? {} : { startDirectory: result.startDirectory })
+  // Bun watch keeps waiting for file changes after a natural exit. Stop it only once
+  // the interactive session has restored the terminal and finished app cleanup.
+  if (process.versions.bun !== undefined && process.execArgv.includes("--watch")) process.exit(exitCode)
+  process.exitCode = exitCode
 }

@@ -33,7 +33,7 @@ export const REQUIRED_THIRD_PARTY_NOTICES = ["LICENSE", "LICENSE-FFMPEG", "FFMPE
 /**
  * Copy the OpenTUI/FFmpeg notices into a release payload.
  *
- * OpenTUI 0.8.1 statically links decode-only FFmpeg (LGPL) into `libopentui`, so
+ * OpenTUI statically links decode-only FFmpeg (LGPL) into `libopentui`, so
  * every npm platform package and GitHub release archive must ship the license
  * text and source offer beside the binary.
  */
